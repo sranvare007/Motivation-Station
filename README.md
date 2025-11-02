@@ -31,13 +31,6 @@ A modern Android app that automatically fetches motivational quotes every mornin
   - Repository pattern for data management
   - Clean separation of concerns
 
-- **Modern UI with Jetpack Compose**:
-  - Material 3 design
-  - Gradient backgrounds
-  - Animated loading states
-  - Responsive card layouts
-  - Elegant typography and quotation marks
-
 ## Project Structure
 
 ```
@@ -120,94 +113,6 @@ This app uses the [ZenQuotes API](https://zenquotes.io/) which provides:
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
-
-## Building the App
-
-### Prerequisites
-- Android Studio Hedgehog or later
-- Gradle 8.13+
-- Kotlin 2.0.21
-- Min SDK: 24 (Android 7.0)
-- Target SDK: 36
-
-### Build Commands
-
-```bash
-# Build debug APK
-./gradlew assembleDebug
-
-# Build release APK
-./gradlew assembleRelease
-
-# Run on connected device
-./gradlew installDebug
-```
-
-## Testing
-
-### Manual Testing Steps
-
-1. **First Launch**:
-   - Open app
-   - Grant notification permission
-   - Verify quote loads (or shows loading state)
-
-2. **Manual Refresh**:
-   - Tap floating action button
-   - Verify new quote fetches
-   - Check notification appears
-
-3. **Offline Mode**:
-   - Enable airplane mode
-   - Reopen app
-   - Verify cached quote displays
-   - Check "offline" message shown
-
-4. **Background Sync**:
-   - Wait 24 hours (or use WorkManager testing)
-   - Verify notification appears
-   - Open app to see new quote
-
-5. **Device Restart**:
-   - Restart device
-   - Wait for scheduled time
-   - Verify WorkManager still runs
-
-## Future Enhancements
-
-- [ ] Add quote categories (motivation, wisdom, humor)
-- [ ] Favorite quotes feature
-- [ ] Share quote to social media
-- [ ] Custom notification time selection
-- [ ] Widget support
-- [ ] Quote history view
-- [ ] Dark mode themes
-- [ ] Multiple quote sources
-- [ ] Quote of the week/month
-
-## Architecture Decisions
-
-### Why WorkManager?
-- Guaranteed execution even after app closure
-- Survives device reboots
-- Handles network constraints automatically
-- Battery-efficient background processing
-
-### Why Room?
-- Type-safe database queries
-- Compile-time SQL validation
-- Flow support for reactive UI
-- Easy migrations
-
-### Why MVVM?
-- Clear separation of concerns
-- Testable business logic
-- Reactive UI updates with StateFlow
-- Compose-friendly architecture
-
-## License
-
-This project is open source and available for learning purposes.
 
 ## Credits
 
